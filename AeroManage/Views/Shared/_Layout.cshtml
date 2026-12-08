@@ -1,0 +1,90 @@
+﻿@using AeroManage.Constants
+@{
+    var controller = ViewContext.RouteData.Values["controller"]?.ToString() ?? "";
+    string Active(string name) => string.Equals(controller, name, StringComparison.OrdinalIgnoreCase) ? "active" : "";
+    var roleLabel = User.IsInRole(Roles.Administrator) ? "Administrator"
+                  : User.IsInRole(Roles.AirportStaff) ? "Airport Staff"
+                  : User.IsInRole(Roles.CustomerService) ? "Customer Service"
+                  : "User";
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - AeroManage</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <div class="ae-shell">
+        <aside class="ae-sidebar" id="aeSidebar">
+            <div class="ae-brand"><i class="bi bi-airplane-fill"></i><span>AeroManage</span></div>
+
+            <nav class="nav flex-column gap-1">
+                <a class="nav-link @Active("Home")" asp-controller="Home" asp-action="Index"><i class="bi bi-speedometer2"></i>Dashboard</a>
+                <a class="nav-link @Active("Passengers")" asp-controller="Passengers" asp-action="Index"><i class="bi bi-people"></i>Passengers</a>
+                <a class="nav-link @Active("Flights")" asp-controller="Flights" asp-action="Index"><i class="bi bi-airplane"></i>Flights</a>
+                <a class="nav-link @Active("Bookings")" asp-controller="Bookings" asp-action="Index"><i class="bi bi-ticket-perforated"></i>Bookings</a>
+                <a class="nav-link @Active("CustomerCases")" asp-controller="CustomerCases" asp-action="Index"><i class="bi bi-headset"></i>Customer Service</a>
+                <a class="nav-link @Active("LostItems")" asp-controller="LostItems" asp-action="Index"><i class="bi bi-bag"></i>Lost and Found</a>
+                <a class="nav-link @Active("Reports")" asp-controller="Reports" asp-action="Index"><i class="bi bi-bar-chart-line"></i>Reports</a>
+                @if (User.IsInRole(Roles.Administrator))
+                {
+                    <a class="nav-link @Active("Users")" asp-controller="Users" asp-action="Index"><i class="bi bi-person-gear"></i>User Management</a>
+                }
+            </nav>
+
+            <form class="mt-auto" asp-controller="Account" asp-action="Logout" method="post">
+                <button type="submit" class="nav-link w-100 border-0 bg-transparent text-start">
+                    <i class="bi bi-box-arrow-right"></i>Logout
+                </button>
+            </form>
+        </aside>
+
+        <div class="ae-content">
+            <header class="ae-topbar">
+                <div class="d-flex align-items-center gap-2">
+                    <button class="btn btn-light d-lg-none" id="aeToggle" type="button" aria-label="Toggle menu"><i class="bi bi-list"></i></button>
+                    <h1 class="h5 mb-0">@ViewData["Title"]</h1>
+                </div>
+                <div class="text-end small">
+                    <div class="fw-semibold">@User.Identity?.Name</div>
+                    <span class="badge ae-role-badge">@roleLabel</span>
+                </div>
+            </header>
+
+            <main class="ae-main">
+                @if (TempData["Success"] is string successMessage)
+                {
+                    <div class="alert alert-success alert-dismissible fade show" role="alert">
+                        @successMessage
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                }
+                @if (TempData["Error"] is string errorMessage)
+                {
+                    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                        @errorMessage
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                }
+                @RenderBody()
+            </main>
+        </div>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.getElementById('aeToggle')?.addEventListener('click', function() {
+            document.getElementById('aeSidebar').classList.toggle('open');
+        });
+    </script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

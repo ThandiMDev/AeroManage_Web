@@ -1,0 +1,10 @@
+﻿namespace AeroManage.Models;
+
+public class Airport
+{
+    public int AirportId { get; set; }
+    public string IataCode { get; set; } = string.Empty;
+    public string Name { get; set; } = string.Empty;
+    public string City { get; set; } = string.Empty;
+    public string Country { get; set; } = string.Empty;
+}

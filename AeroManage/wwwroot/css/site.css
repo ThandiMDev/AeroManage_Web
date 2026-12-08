@@ -1,0 +1,179 @@
+:root {
+    --ae-blue-900: #0b3a8c;
+    --ae-blue-700: #1457c7;
+    --ae-blue-500: #2b7de9;
+    --ae-blue-100: #e6f0ff;
+    --ae-bg: #f4f8ff;
+    --ae-text: #1b2a41;
+    --ae-sidebar-width: 260px;
+    --bs-primary: #1457c7;
+    --bs-primary-rgb: 20, 87, 199;
+    --bs-link-color: #1457c7;
+}
+
+html, body {
+    height: 100%;
+}
+
+body {
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+    font-size: 0.95rem;
+    background: var(--ae-bg);
+    color: var(--ae-text);
+}
+
+.btn-primary {
+    --bs-btn-bg: var(--ae-blue-700);
+    --bs-btn-border-color: var(--ae-blue-700);
+    --bs-btn-hover-bg: var(--ae-blue-900);
+    --bs-btn-hover-border-color: var(--ae-blue-900);
+    --bs-btn-active-bg: var(--ae-blue-900);
+    --bs-btn-active-border-color: var(--ae-blue-900);
+    --bs-btn-disabled-bg: var(--ae-blue-500);
+    --bs-btn-disabled-border-color: var(--ae-blue-500);
+}
+
+.form-control:focus, .form-select:focus, .form-check-input:focus {
+    border-color: var(--ae-blue-500);
+    box-shadow: 0 0 0 0.2rem rgba(43, 125, 233, 0.2);
+}
+
+.card {
+    border: 0;
+    border-radius: 0.75rem;
+    box-shadow: 0 1px 3px rgba(20, 87, 199, 0.12);
+}
+
+/* ---------- App shell ---------- */
+.ae-shell {
+    display: flex;
+    min-height: 100vh;
+}
+
+.ae-sidebar {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: var(--ae-sidebar-width);
+    display: flex;
+    flex-direction: column;
+    padding: 1rem;
+    overflow-y: auto;
+    color: #fff;
+    background: linear-gradient(180deg, var(--ae-blue-900), var(--ae-blue-700));
+    z-index: 1030;
+    transition: transform 0.25s ease;
+}
+
+.ae-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.5rem 0.75rem 1.5rem;
+    font-size: 1.3rem;
+    font-weight: 700;
+}
+
+.ae-sidebar .nav-link {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.6rem 0.75rem;
+    color: rgba(255, 255, 255, 0.85);
+    border-radius: 0.5rem;
+}
+
+    .ae-sidebar .nav-link:hover,
+    .ae-sidebar .nav-link.active {
+        color: #fff;
+        background: rgba(255, 255, 255, 0.16);
+    }
+
+.ae-content {
+    flex: 1;
+    min-width: 0;
+    margin-left: var(--ae-sidebar-width);
+    display: flex;
+    flex-direction: column;
+}
+
+.ae-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.75rem 1.5rem;
+    background: #fff;
+    border-bottom: 1px solid #dce7f8;
+}
+
+.ae-role-badge {
+    background: var(--ae-blue-100);
+    color: var(--ae-blue-700);
+    font-weight: 600;
+}
+
+.ae-main {
+    padding: 1.5rem;
+}
+
+/* ---------- Photo banner on the dashboard ---------- */
+.ae-hero {
+    display: flex;
+    align-items: flex-end;
+    min-height: 200px;
+    padding: 2rem;
+    color: #fff;
+    border-radius: 1rem;
+    background: linear-gradient(120deg, rgba(11, 58, 140, 0.85), rgba(43, 125, 233, 0.45)), url('../images/dashboard-banner.jpg') center / cover no-repeat, #1457c7;
+}
+
+/* ---------- Login page with photo background ---------- */
+.ae-auth {
+    min-height: 100vh;
+    background: linear-gradient(rgba(11, 58, 140, 0.70), rgba(20, 87, 199, 0.55)), url('../images/login-bg.jpg') center / cover no-repeat, #1457c7;
+}
+
+.ae-auth-wrap {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+}
+
+.ae-auth-card {
+    width: 100%;
+    max-width: 420px;
+    padding: 2rem;
+    background: #fff;
+    border-radius: 1rem;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
+}
+
+.ae-auth-logo {
+    font-size: 2.5rem;
+    color: var(--ae-blue-700);
+}
+
+.ae-auth-note {
+    margin: 1.25rem 0 0;
+    text-align: center;
+    font-size: 0.8rem;
+    color: #6b7a90;
+}
+
+/* ---------- Mobile / tablet ---------- */
+@media (max-width: 991.98px) {
+    .ae-sidebar {
+        transform: translateX(-100%);
+    }
+
+        .ae-sidebar.open {
+            transform: none;
+        }
+
+    .ae-content {
+        margin-left: 0;
+    }
+}
