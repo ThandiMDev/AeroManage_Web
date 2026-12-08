@@ -63,7 +63,7 @@ public class AccountController : Controller
             }
         }
 
-        // One generic message for every failure, so attackers can't tell which emails exist.
+        // One generic message for every failure on it, so attackers can't tell which emails exist.
         ModelState.AddModelError(string.Empty, "Invalid email or password, or the account is inactive.");
         return View(model);
     }
